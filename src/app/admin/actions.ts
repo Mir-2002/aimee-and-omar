@@ -23,3 +23,12 @@ export async function deleteRsvp(formData: FormData) {
   if (id) await getStore().remove(id);
   revalidatePath("/admin");
 }
+
+/** Manual check-in at the door, for guests without their code (or to undo a mistake). */
+export async function setCheckedIn(formData: FormData) {
+  if (!(await isAdmin())) throw new Error("Unauthorized");
+  const id = String(formData.get("id") ?? "");
+  const checkedIn = formData.get("checkedIn") === "1";
+  if (id) await getStore().update(id, { checkedInAt: checkedIn ? new Date().toISOString() : null });
+  revalidatePath("/admin");
+}

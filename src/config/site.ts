@@ -11,6 +11,28 @@ export const site = {
   weddingDate: "2027-02-02T15:00:00+08:00",
   weddingDateLabel: "Tuesday · 2 February 2027",
   weddingDateShort: "02 · 02 · 2027",
+  /** When the day wraps up. Only used for "Add to calendar". */
+  weddingEndDate: "2027-02-02T21:00:00+08:00",
+
+  /** The short details block in the confirmation email, one line each. */
+  emailDetails: ["Tuesday • February 2 2027", "Savanna Farm • Tagaytay", "3PM • Arrive by 2:30PM"],
+
+  /** Gift guide at the end of the confirmation email. Images live in public/images. */
+  gifts: {
+    title: "Gift guide",
+    paragraphs: [
+      "Your presence is the most meaningful gift of all.",
+      "However, if you wish to bless us with something extra, a cash gift to help us begin our next chapter together would be truly appreciated.",
+      "To make it easier for you, we've provided the option to transfer funds to our GCash or UnionBank account.",
+    ],
+    options: [
+      { label: "GCash", image: "/images/gift-gcash.jpg", width: 600, height: 1017 },
+      { label: "UnionBank", image: "/images/gift-unionbank.jpg", width: 600, height: 650 },
+    ],
+  },
+
+  /** Guests can check themselves in at /checkin from this moment (admins can any time). Override with CHECKIN_OPENS_AT. */
+  checkInOpensAt: "2027-02-02T12:00:00+08:00",
 
   venue: {
     name: "Savanna Farm Tagaytay",

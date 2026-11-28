@@ -2,13 +2,22 @@
 
 import { getCapacity } from "@/config/site";
 import { sendConfirmation } from "@/lib/email";
+import { newInviteCode } from "@/lib/inviteCode";
 import { cleanName, nameKey } from "@/lib/names";
 import { getStore } from "@/lib/store";
 
 export type RsvpState =
   | { status: "idle" }
   | { status: "error"; message: string; fieldErrors?: Partial<Record<"firstName" | "lastName" | "email", string>> }
-  | { status: "success"; firstName: string; email: string; emailStatus: "sent" | "failed" | "skipped"; updated: boolean };
+  | {
+      status: "success";
+      firstName: string;
+      email: string;
+      emailStatus: "sent" | "failed" | "skipped";
+      updated: boolean;
+      /** Only for a first reply: a repeat reply shouldn't reveal the code to whoever typed the name. */
+      inviteCode?: string;
+    };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -46,8 +55,10 @@ export async function submitRsvp(_prev: RsvpState, formData: FormData): Promise<
     // Replying twice updates the first reply instead of taking a second seat.
     const existing = await store.findByNameKey(key);
     let id: string;
+    let inviteCode: string;
     if (existing) {
-      await store.update(existing.id, { email, firstName, lastName });
+      inviteCode = existing.inviteCode ?? newInviteCode();
+      await store.update(existing.id, { email, firstName, lastName, inviteCode });
       id = existing.id;
     } else {
       if ((await store.count()) >= getCapacity()) {
@@ -56,13 +67,21 @@ export async function submitRsvp(_prev: RsvpState, formData: FormData): Promise<
           message: "We've reached our guest capacity. Please reach out to the couple directly.",
         };
       }
-      id = (await store.create({ firstName, lastName, email, nameKey: key })).id;
+      inviteCode = newInviteCode();
+      id = (await store.create({ firstName, lastName, email, nameKey: key, inviteCode })).id;
     }
 
-    const emailStatus = await sendConfirmation(email, firstName);
+    const emailStatus = await sendConfirmation(email, firstName, inviteCode);
     await store.update(id, { emailStatus });
 
-    return { status: "success", firstName, email, emailStatus, updated: Boolean(existing) };
+    return {
+      status: "success",
+      firstName,
+      email,
+      emailStatus,
+      updated: Boolean(existing),
+      ...(existing ? {} : { inviteCode }),
+    };
   } catch (err) {
     console.error("[rsvp] submit failed", err);
     return { status: "error", message: "Something went wrong on our side. Please try again in a moment." };

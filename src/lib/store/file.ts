@@ -47,11 +47,14 @@ export const fileStore: RsvpStore = {
   async findByNameKey(key) {
     return (await readAll()).find((r) => r.nameKey === key) ?? null;
   },
+  async findByInviteCode(code) {
+    return (await readAll()).find((r) => r.inviteCode === code) ?? null;
+  },
   create(input: NewRsvp) {
     return withLock(async () => {
       const rows = await readAll();
       const now = new Date().toISOString();
-      const row: Rsvp = { id: randomUUID(), ...input, emailStatus: null, createdAt: now, updatedAt: now };
+      const row: Rsvp = { id: randomUUID(), ...input, emailStatus: null, checkedInAt: null, createdAt: now, updatedAt: now };
       rows.push(row);
       await writeAll(rows);
       return row;

@@ -28,6 +28,22 @@ create table if not exists public.rsvps (
   updated_at timestamptz not null default now()
 );
 
+-- Invite codes for check-in at the door (/checkin). The site makes the codes itself;
+-- the default only fills in replies saved before codes existed.
+-- Same alphabet as src/lib/inviteCode.ts: no 0/O or 1/I/L.
+create or replace function public.new_invite_code()
+returns text
+language sql
+volatile
+set search_path = ''
+as $$
+  select string_agg(substr('ABCDEFGHJKMNPQRSTUVWXYZ23456789', 1 + floor(random() * 31)::int, 1), '')
+  from generate_series(1, 6)
+$$;
+
+alter table public.rsvps add column if not exists invite_code text unique default public.new_invite_code();
+alter table public.rsvps add column if not exists checked_in_at timestamptz;
+
 -- ----------------------------------------------------------- Guest list
 -- Optional. When it has rows, only these names can RSVP.
 -- Import a CSV with just two columns, first_name and last_name

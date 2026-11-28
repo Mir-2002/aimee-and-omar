@@ -13,6 +13,8 @@ type Row = {
   email: string;
   name_key: string;
   email_status: Rsvp["emailStatus"];
+  invite_code: string | null;
+  checked_in_at: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -24,6 +26,8 @@ const toRsvp = (r: Row): Rsvp => ({
   email: r.email,
   nameKey: r.name_key,
   emailStatus: r.email_status,
+  inviteCode: r.invite_code,
+  checkedInAt: r.checked_in_at,
   createdAt: r.created_at,
   updatedAt: r.updated_at,
 });
@@ -69,6 +73,11 @@ export const supabaseStore: RsvpStore = {
     const rows = (await res.json()) as Row[];
     return rows[0] ? toRsvp(rows[0]) : null;
   },
+  async findByInviteCode(code) {
+    const res = await rest(`rsvps?select=*&invite_code=eq.${encodeURIComponent(code)}&limit=1`);
+    const rows = (await res.json()) as Row[];
+    return rows[0] ? toRsvp(rows[0]) : null;
+  },
   async create(input: NewRsvp) {
     const res = await rest("rsvps", {
       method: "POST",
@@ -78,6 +87,7 @@ export const supabaseStore: RsvpStore = {
         last_name: input.lastName,
         email: input.email,
         name_key: input.nameKey,
+        invite_code: input.inviteCode,
       }),
     });
     return toRsvp(((await res.json()) as Row[])[0]);
@@ -88,6 +98,8 @@ export const supabaseStore: RsvpStore = {
     if (patch.firstName !== undefined) body.first_name = patch.firstName;
     if (patch.lastName !== undefined) body.last_name = patch.lastName;
     if (patch.emailStatus !== undefined) body.email_status = patch.emailStatus;
+    if (patch.inviteCode !== undefined) body.invite_code = patch.inviteCode;
+    if (patch.checkedInAt !== undefined) body.checked_in_at = patch.checkedInAt;
     await rest(`rsvps?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(body) });
   },
   async remove(id) {

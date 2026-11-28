@@ -7,8 +7,8 @@ export async function GET() {
   if (!(await isAdmin())) return new Response("Unauthorized", { status: 401 });
   const rows = await getStore().list();
   const lines = [
-    ["First name", "Last name", "Email", "Confirmation email", "RSVP date"].join(","),
-    ...rows.map((r) => [r.firstName, r.lastName, r.email, r.emailStatus ?? "", r.createdAt].map(csvCell).join(",")),
+    ["First name", "Last name", "Email", "Invite code", "Confirmation email", "RSVP date", "Checked in"].join(","),
+    ...rows.map((r) => [r.firstName, r.lastName, r.email, r.inviteCode ?? "", r.emailStatus ?? "", r.createdAt, r.checkedInAt ?? ""].map(csvCell).join(",")),
   ];
   return new Response(lines.join("\n"), {
     headers: {

@@ -19,11 +19,21 @@ export default function AdminPage() {
             <Image src="/images/monogram-mark.png" alt="" width={900} height={732} className="h-9 w-auto" />
             <span className="font-serif text-xl">Guest dashboard</span>
           </div>
-          <form action={logout}>
-            <button type="submit" className="min-h-10 rounded-full border border-bg/40 px-4 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-bg/10">
-              Sign out
-            </button>
-          </form>
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { href: "/admin/door-qr", label: "Door QR" },
+              { href: "/admin/email-preview", label: "Email preview" },
+            ].map((l) => (
+              <a key={l.href} href={l.href} className="inline-flex min-h-10 items-center rounded-full border border-bg/40 px-4 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-bg/10">
+                {l.label}
+              </a>
+            ))}
+            <form action={logout}>
+              <button type="submit" className="min-h-10 rounded-full border border-bg/40 px-4 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-bg/10">
+                Sign out
+              </button>
+            </form>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-5 py-8">
@@ -45,6 +55,7 @@ async function Dashboard() {
   const remaining = Math.max(0, capacity - confirmed);
   const pct = Math.min(100, Math.round((confirmed / capacity) * 100));
   const emailIssues = rsvps.filter((r) => r.emailStatus === "failed").length;
+  const checkedIn = rsvps.filter((r) => r.checkedInAt).length;
 
   const tiles = [
     { label: "Confirmed guests", value: `${confirmed}`, sub: `of ${capacity} seats` },
@@ -54,12 +65,13 @@ async function Dashboard() {
       value: invited.size ? `${invited.size}` : "Open",
       sub: invited.size ? "names loaded; only they can RSVP" : "No list loaded, so anyone can RSVP until capacity",
     },
+    { label: "Checked in", value: `${checkedIn}`, sub: `of ${confirmed} confirmed guests` },
     { label: "Email problems", value: `${emailIssues}`, sub: "confirmations that failed to send" },
   ];
 
   return (
     <div className="flex flex-col gap-6">
-      <section aria-label="Summary" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Summary" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {tiles.map((t) => (
           <div key={t.label} className="flex flex-col gap-1 rounded-2xl bg-card p-5">
             <span className="text-sm font-medium text-muted">{t.label}</span>

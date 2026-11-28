@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { submitRsvp, type RsvpState } from "@/app/actions/rsvp";
+import { googleCalendarUrl, ICS_PATH } from "@/lib/calendar";
 
 const initial: RsvpState = { status: "idle" };
 
@@ -62,6 +63,29 @@ export function RsvpForm() {
             ? `Thanks, ${state.firstName}. We already had your RSVP, so we've just updated your email.`
             : `Thank you, ${state.firstName}. Your RSVP is confirmed.`}
         </p>
+        {state.inviteCode && (
+          <div className="flex flex-col items-center gap-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-muted">Your invite code</p>
+            <p className="rounded-xl bg-alt px-5 py-2 font-mono text-3xl font-semibold tracking-[0.3em] text-ink">{state.inviteCode}</p>
+            <p className="max-w-xs text-sm text-muted">You&apos;ll enter it at the entrance to check in.{state.emailStatus === "sent" && " It's in your email too."}</p>
+          </div>
+        )}
+        <div className="flex flex-wrap justify-center gap-2">
+          {[
+            { href: googleCalendarUrl(), label: "Google Calendar" },
+            { href: ICS_PATH, label: "Apple / Outlook" },
+          ].map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              target={l.href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink hover:bg-alt"
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
         <p className="rounded-xl bg-alt px-4 py-3 text-sm text-muted">
           {state.emailStatus === "sent"
             ? `A confirmation is on its way to ${state.email}.`
