@@ -16,7 +16,7 @@ const FAQ: { q: string; a: string | string[] }[] = [
   },
   {
     q: "Is there a dress code?",
-    a: "While we truly appreciate your personal style, we kindly request our guests to wear formal or semi-formal attire in shades of blush, cream, champagne and soft neutrals. Our principal sponsors have their own dress code; see the Attire section for both. We cannot wait to see you dressed up!",
+    a: "While we truly appreciate your personal style, we kindly request our guests to wear formal or semi-formal attire. For ladies, shades of pink, soft blush or beige (no black or champagne, please); for gentlemen, a barong. Our principal sponsors have their own dress code; see the Attire section for both. We cannot wait to see you dressed up!",
   },
   {
     q: "How can I help the couple have the best time on their wedding day?",

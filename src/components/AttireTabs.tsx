@@ -47,7 +47,7 @@ export function AttireTabs({ groups }: { groups: AttireGroup[] }) {
               className="load-up flex flex-col overflow-hidden rounded-3xl bg-card shadow-[0_20px_40px_-32px_rgb(0_0_0/0.45)]"
               style={{ "--delay": `${i * 120}ms` } as React.CSSProperties}
             >
-              <div className="relative aspect-[1376/768] overflow-hidden">
+              <div className="relative aspect-[2/1] overflow-hidden">
                 <Image
                   src={look.image}
                   alt={look.alt}
@@ -59,14 +59,24 @@ export function AttireTabs({ groups }: { groups: AttireGroup[] }) {
               <figcaption className="flex flex-col gap-3 p-6">
                 <h3 className="font-serif text-2xl font-semibold">{look.title}</h3>
                 <p className="leading-relaxed text-muted">{look.description}</p>
-                <ul className="mt-1 flex flex-wrap gap-3" aria-label={`${look.title} colours`}>
-                  {look.swatches.map((s) => (
-                    <li key={s.name} className="flex items-center gap-2 text-xs font-medium text-muted">
-                      <span className="size-5 rounded-full ring-1 ring-black/10" style={{ background: s.hex }} />
-                      {s.name}
-                    </li>
-                  ))}
-                </ul>
+                {look.palettes.map((p) => (
+                  <div key={p.label ?? "colours"} className="mt-1 flex flex-col gap-2">
+                    {p.label && (
+                      <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ink">{p.label}</span>
+                    )}
+                    <ul
+                      className="flex flex-wrap gap-3"
+                      aria-label={p.label ? `${look.title}: ${p.label} colours` : `${look.title} colours`}
+                    >
+                      {p.swatches.map((s) => (
+                        <li key={s.name} className="flex items-center gap-2 text-xs font-medium text-muted">
+                          <span className="size-5 rounded-full ring-1 ring-black/10" style={{ background: s.hex }} />
+                          {s.name}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </figcaption>
             </figure>
           ))}
