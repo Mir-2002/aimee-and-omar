@@ -14,6 +14,7 @@ const LINKS = [
   { href: "#attire", label: "Attire" },
   { href: "#itinerary", label: "Itinerary" },
   { href: "#faq", label: "FAQ" },
+  { href: "#gifts", label: "Gifts" },
 ];
 
 export function Nav() {

@@ -302,6 +302,42 @@ export default function Home() {
             </Reveal>
           </div>
         </section>
+
+        {/* ---------- Gift guide ---------- */}
+        <section id="gifts" className="px-5 py-24">
+          <div className="mx-auto flex max-w-2xl flex-col items-center gap-10 text-center">
+            <SectionTitle eyebrow="In-kind support" title={site.gifts.title} />
+            <Reveal className="flex flex-col gap-4 font-serif text-xl leading-relaxed">
+              {site.gifts.paragraphs.map((p, i) => (
+                <p key={p} className={i === 0 ? "text-2xl text-ink" : "text-muted"}>
+                  {p}
+                </p>
+              ))}
+            </Reveal>
+            <div className="grid w-full max-w-lg grid-cols-2 items-start gap-4 sm:gap-8">
+              {site.gifts.options.map((g, i) => (
+                <Reveal key={g.label} delay={i * 120} className="flex flex-col items-center gap-3">
+                  <a href={g.image} target="_blank" rel="noreferrer" className="lift block w-full overflow-hidden rounded-2xl border border-line bg-card">
+                    <Image src={g.image} alt={`${g.label} QR code for ${coupleNames}`} width={g.width} height={g.height} sizes="(min-width: 640px) 240px, 45vw" className="h-auto w-full" />
+                  </a>
+                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-muted">{g.label}</p>
+                  <a
+                    href={g.image}
+                    download={`aimee-omar-${g.label.toLowerCase()}-qr.jpg`}
+                    className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink hover:bg-alt"
+                  >
+                    Save QR
+                  </a>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal>
+              <p className="max-w-md text-sm leading-relaxed text-muted">
+                On your phone? Save the QR, then upload it in your GCash or banking app&apos;s QR scanner.
+              </p>
+            </Reveal>
+          </div>
+        </section>
       </main>
 
       <footer className="flex flex-col items-center gap-3 px-6 py-14 text-center">

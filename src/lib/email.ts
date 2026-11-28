@@ -38,30 +38,6 @@ function confirmationHtml(firstName: string, inviteCode: string) {
 
   const code = escape(inviteCode);
 
-  const gifts = siteUrl
-    ? `
-        ${divider}
-        <tr><td>
-          ${eyebrow(site.gifts.title)}
-          ${site.gifts.paragraphs.map((p) => `<p style="margin:0 0 12px;font-size:16px;line-height:1.6;color:${MUTED}">${escape(p)}</p>`).join("")}
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px">
-            <tr>
-              ${site.gifts.options
-                .map(
-                  (g) => `<td width="50%" valign="top" style="padding:0 6px;text-align:center">
-                <a href="${siteUrl}${g.image}" style="text-decoration:none">
-                  <img src="${siteUrl}${g.image}" alt="${escape(g.label)} QR code" width="200" style="display:block;width:100%;max-width:200px;height:auto;margin:0 auto;border-radius:10px;border:1px solid ${LINE}">
-                </a>
-                <p style="margin:8px 0 0;font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${MUTED}">${escape(g.label)}</p>
-              </td>`,
-                )
-                .join("")}
-            </tr>
-          </table>
-          <p style="margin:16px 0 0;font-family:${SANS};font-size:12px;line-height:1.6;color:${MUTED}">On your phone? Tap a code to open it, save the image, then upload it in your GCash or banking app's QR scanner.</p>
-        </td></tr>`
-    : "";
-
   return `<!doctype html>
 <html><body style="margin:0;background:#fbf7f0;font-family:Georgia,'Times New Roman',serif;color:${INK}">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf7f0;padding:32px 16px">
@@ -85,7 +61,6 @@ function confirmationHtml(firstName: string, inviteCode: string) {
           <p style="margin:0 auto 12px;display:inline-block;padding:12px 22px;border-radius:12px;background:#f3ebdd;font-family:'Courier New',Courier,monospace;font-size:30px;font-weight:bold;letter-spacing:6px;color:${INK}">${code}</p>
           <p style="margin:0;font-size:15px;line-height:1.6;color:${MUTED}">At the entrance, scan the check-in QR code and enter this code. Please keep this email handy on the day.</p>
         </td></tr>
-        ${gifts}
         ${divider}
         <tr><td>
           <p style="margin:0;font-size:14px;line-height:1.6;color:${MUTED}">This invitation is for you only; we're unable to accommodate additional guests.${
@@ -113,14 +88,6 @@ function confirmationText(firstName: string, inviteCode: string) {
     "",
     `Your invite code: ${inviteCode}`,
     "At the entrance, scan the check-in QR code and enter this code.",
-    ...(siteUrl
-      ? [
-          "",
-          site.gifts.title.toUpperCase(),
-          ...site.gifts.paragraphs,
-          ...site.gifts.options.map((g) => `${g.label}: ${siteUrl}${g.image}`),
-        ]
-      : []),
     "",
     "This invitation is for you only; we're unable to accommodate additional guests.",
     ...(siteUrl ? [`Details and the dress code: ${siteUrl}`] : []),
