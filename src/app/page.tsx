@@ -147,7 +147,9 @@ export default function Home() {
               <p className="text-xs font-semibold uppercase tracking-[0.32em] text-muted">Our story</p>
               <h2 className="font-script text-5xl leading-tight sm:text-6xl">Two hearts, one day</h2>
               <p className="font-serif text-xl leading-relaxed">
-                [A few lines from Aimee &amp; Omar: how they met, the proposal, and why they chose the farm.]
+                What started as a simple meeting blossomed into a beautiful love story. Filled with laughter, adventures,
+                and countless memories, our journey led us to a love worth celebrating. And now, we&rsquo;re excited to
+                begin our forever together!
               </p>
             </Reveal>
           </div>
