@@ -133,6 +133,16 @@ body {
 details[open] > .faq-body {
   animation: fade-up 0.45s ease both;
 }
+
+/* "Now playing" bars on the music button. */
+.music-bar {
+  height: 40%;
+  animation: music-bar 0.9s ease-in-out infinite alternate;
+}
+@keyframes music-bar {
+  from { height: 30%; }
+  to { height: 100%; }
+}
 details > summary::-webkit-details-marker {
   display: none;
 }
@@ -143,4 +153,6 @@ details > summary::-webkit-details-marker {
   .load-up, .hero-zoom, .check-draw, details[open] > .faq-body { animation: none; }
   .petal { display: none; }
   .lift:hover { transform: none; }
+  .music-bar { animation: none; }
+  .music-bar:nth-child(2) { height: 80%; }
 }

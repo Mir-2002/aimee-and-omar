@@ -36,6 +36,13 @@ export const site = {
   /** "cream" or "blush". Preview the other one with ?palette=blush in the URL. */
   palette: "cream" as Palette,
 
+  /** Background song behind the floating play button. The file lives in public/music. */
+  music: {
+    src: "/music/river-flows-in-you.mp3",
+    title: "River Flows in You",
+    artist: "Yiruma",
+  },
+
   /** The guest photo gallery stays hidden (404) until this moment. Override with GALLERY_OPENS_AT. */
   galleryOpensAt: "2027-02-02T23:00:00+08:00",
 } as const;

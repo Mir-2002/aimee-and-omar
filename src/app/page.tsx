@@ -2,6 +2,7 @@ import Image from "next/image";
 import { AttireTabs } from "@/components/AttireTabs";
 import { Countdown } from "@/components/Countdown";
 import { CalendarIcon, ChevronIcon, ClockIcon, HangerIcon, ItineraryIcon, PinIcon } from "@/components/Icons";
+import { MusicToggle } from "@/components/MusicToggle";
 import { Nav } from "@/components/Nav";
 import { Petals } from "@/components/Petals";
 import { Reveal } from "@/components/Reveal";
@@ -50,6 +51,7 @@ export default function Home() {
   return (
     <>
       <Nav />
+      <MusicToggle />
       <main id="top">
         {/* ---------- Hero ---------- */}
         <section className="flex flex-wrap bg-alt" aria-label="Invitation">
@@ -211,10 +213,11 @@ export default function Home() {
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-12">
             <SectionTitle eyebrow={site.weddingDateLabel} title="Itinerary" />
 
-            <ol className="relative flex w-full max-w-xl flex-col">
-              <span aria-hidden="true" className="absolute top-4 bottom-4 left-[7.5rem] w-px bg-accent/50 sm:left-[9.5rem]" />
+            {/* --time is the time column's width; the line sits at its end + the gap (0.75rem) + half the 2rem dot column. */}
+            <ol className="relative flex w-full max-w-xl flex-col [--time:6rem] sm:[--time:8rem]">
+              <span aria-hidden="true" className="absolute top-4 bottom-4 left-[calc(var(--time)+1.75rem)] w-px -translate-x-1/2 bg-accent/50" />
               {site.itinerary.map((item, i) => (
-                <Reveal as="li" key={item.time} delay={i * 110} className="relative grid grid-cols-[6rem_2rem_1fr] items-center gap-x-3 py-4 sm:grid-cols-[8rem_2rem_1fr]">
+                <Reveal as="li" key={item.time} delay={i * 110} className="relative grid grid-cols-[var(--time)_2rem_1fr] items-center gap-x-3 py-4">
                   <span className="text-right font-serif text-xl tabular-nums sm:text-2xl">{item.time}</span>
                   <span aria-hidden="true" className="relative z-10 mx-auto size-3 rounded-full border-2 border-accent bg-bg" />
                   <span className="flex items-center gap-3">
