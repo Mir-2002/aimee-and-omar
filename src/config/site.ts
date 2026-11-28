@@ -38,9 +38,9 @@ export const site = {
 
   /** Background song behind the floating play button. The file lives in public/music. */
   music: {
-    src: "/music/river-flows-in-you.mp3",
-    title: "River Flows in You",
-    artist: "Yiruma",
+    src: "/music/palagi-violin.mp3",
+    title: "Palagi",
+    artist: "TJ Monterde (violin cover by BOJO)",
   },
 
   /** The guest photo gallery stays hidden (404) until this moment. Override with GALLERY_OPENS_AT. */

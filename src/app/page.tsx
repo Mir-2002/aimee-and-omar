@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { AttireTabs } from "@/components/AttireTabs";
 import { Countdown } from "@/components/Countdown";
+import { Envelope } from "@/components/Envelope";
 import { CalendarIcon, ChevronIcon, ClockIcon, HangerIcon, ItineraryIcon, PinIcon } from "@/components/Icons";
 import { MusicToggle } from "@/components/MusicToggle";
 import { Nav } from "@/components/Nav";
@@ -50,6 +51,7 @@ function SectionTitle({ eyebrow, title }: { eyebrow?: string; title: string }) {
 export default function Home() {
   return (
     <>
+      <Envelope />
       <Nav />
       <MusicToggle />
       <main id="top">

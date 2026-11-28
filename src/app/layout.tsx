@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { coupleNames, site } from "@/config/site";
+import { envelopeScript } from "@/lib/envelope";
 import "./globals.css";
 
 /* Fonts are self-hosted (src/app/fonts, SIL Open Font License), so builds need no network. */
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: paletteScript }} />
+        <script dangerouslySetInnerHTML={{ __html: envelopeScript }} />
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
