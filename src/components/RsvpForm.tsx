@@ -88,7 +88,7 @@ export function RsvpForm() {
         </div>
         <p className="rounded-xl bg-alt px-4 py-3 text-sm text-muted">
           {state.emailStatus === "sent"
-            ? `A confirmation is on its way to ${state.email}.`
+            ? `A confirmation is on its way to ${state.email}. If it isn't in your inbox in a few minutes, please check your spam folder.`
             : state.emailStatus === "failed"
               ? `We couldn't send the confirmation email to ${state.email}, but your RSVP is saved.`
               : "Your RSVP is saved."}
