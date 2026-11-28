@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ---------- Palettes (cream is the default; blush via data-palette) ---------- */
+:root,
+[data-palette="cream"] {
+  --bg: #fbf7f0;
+  --alt: #f3ebdd;
+  --card: #ffffff;
+  --ink: #2e2622;
+  --muted: #6b5d54;
+  --accent: #b08d57;
+  --line: #e4d8c4;
+  --btn: #2e2622;
+  --btn-ink: #fbf7f0;
+  --petal: #ecc9c4;
+}
+
+[data-palette="blush"] {
+  --bg: #fcf5f4;
+  --alt: #f7e5e3;
+  --card: #ffffff;
+  --ink: #3b2427;
+  --muted: #7a5a5d;
+  --accent: #c48a8e;
+  --line: #efd3d1;
+  --btn: #8e4f57;
+  --btn-ink: #ffffff;
+  --petal: #e8b4b6;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-alt: var(--alt);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+
+  --font-script: var(--font-parisienne), cursive;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-raleway), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--petal);
+  color: var(--ink);
+}
+
+/* ---------- Light animations ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.04); }
+  to { transform: scale(1); }
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -40px, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.75; }
+  90% { opacity: 0.6; }
+  100% { transform: translate3d(var(--drift, 60px), 1100px, 0) rotate(520deg); opacity: 0; }
+}
+@keyframes draw-check {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Elements fade up the first time they scroll into view (see <Reveal>). */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero content plays once on load. */
+.load-up {
+  animation: fade-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+.hero-zoom {
+  animation: hero-zoom 3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.petal {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 9px;
+  border-radius: 80% 0 80% 0;
+  background: var(--petal);
+  animation: petal-fall var(--dur, 14s) linear var(--delay, 0s) infinite;
+  pointer-events: none;
+}
+
+.check-draw {
+  stroke-dasharray: 48;
+  animation: draw-check 0.8s 0.2s ease-out both;
+}
+
+.lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.35);
+}
+
+details[open] > .faq-body {
+  animation: fade-up 0.45s ease both;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .load-up, .hero-zoom, .check-draw, details[open] > .faq-body { animation: none; }
+  .petal { display: none; }
+  .lift:hover { transform: none; }
+}
